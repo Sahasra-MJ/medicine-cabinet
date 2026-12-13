@@ -1,0 +1,14 @@
+{
+  "_note": "Starter list of common risky combinations, from general knowledge. It is a prompt to ask a pharmacist, not a full interaction database. First matching rule wins, so put specific rules before broad ones. A side can be an ingredient or a class.",
+  "classes": {
+    "nsaid": ["ibuprofen", "aspirin", "diclofenac", "naproxen"],
+    "antihistamine": ["cetirizine", "levocetirizine", "fexofenadine", "pheniramine", "chlorpheniramine"]
+  },
+  "rules": [
+    { "a": "warfarin", "b": "nsaid", "level": "avoid", "why": "Together they raise the risk of serious bleeding." },
+    { "a": "ibuprofen", "b": "aspirin", "level": "avoid", "why": "Two anti-inflammatory painkillers raise the risk of stomach bleeding, and ibuprofen can weaken aspirin's heart protection." },
+    { "a": "nsaid", "b": "nsaid", "level": "avoid", "why": "Two anti-inflammatory painkillers together raise the risk of stomach bleeding and kidney problems." },
+    { "a": "nsaid", "b": "telmisartan", "level": "caution", "why": "Anti-inflammatory painkillers can weaken blood pressure medicines and strain the kidneys." },
+    { "a": "antihistamine", "b": "antihistamine", "level": "caution", "why": "Two antihistamines add up to more drowsiness and other side effects." }
+  ]
+}

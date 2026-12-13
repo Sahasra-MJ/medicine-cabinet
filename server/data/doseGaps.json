@@ -1,0 +1,10 @@
+{
+  "_note": "Usual minimum hours between doses, by active ingredient, for adults. A starter list from general knowledge: always follow the pack or your doctor. Add more ingredients as needed.",
+  "paracetamol": 4,
+  "ibuprofen": 6,
+  "aspirin": 4,
+  "diclofenac": 8,
+  "naproxen": 8,
+  "cetirizine": 24,
+  "levocetirizine": 24
+}

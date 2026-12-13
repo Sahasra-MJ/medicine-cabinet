@@ -98,9 +98,19 @@ Errors always return JSON: `{ "error": "...", "details": ["..."] }` with 400 (ba
 ![Dose log](docs/screenshots/dose-log.png)
 
 ## AI development experience
-**Code0 (VS Code extension).** TODO: write this from your own use of Code0. Summarise how it helped you understand and change this codebase, then link to [CODE0_LOG.md](CODE0_LOG.md), where each activity records what you asked, what Code0 gave you, what you verified yourself and the outcome. List 3-5 specific tasks here.
 
-**Other AI assistance.** The initial project structure and first draft, the UI redesign, and the dose-gap guard, interaction check and emergency card were written with Claude (Anthropic). The study guide in [EXPLAIN.md](EXPLAIN.md) walks through how each part works.
+I used **Code0** (the CodeZero VS Code extension) with the Code-Zero agent on a free OpenRouter model to understand and change this codebase. I kept each request narrow, naming the exact files it could read, and I checked its answers against the code and by running the tests. Full details for each task are in [CODE0_LOG.md](https://github.com/Sahasra-MJ/medicine-cabinet/blob/main/CODE0_LOG.md).
+
+**Tasks where I used Code0**
+1. **Tracing the expiry status:** asked it to map how a medicine's status (expired / expiring / soon / safe) flows from `expiry.js` through the API to the card colour in the UI. Its first attempt failed on authentication, and it worked once I pointed it at the local folder. I checked the thresholds against `expiryStatus()` myself.
+2. **Impact analysis for a new `batchNumber` field:** asked which files would change. It listed the model, validation, form and card, and correctly said the controller needs no change. I searched the project to confirm the list was complete.
+3. **Generating boundary tests:** asked it to write Jest tests for the status boundaries (-1, 0, 30, 31, 90, 91 days). I ran the full suite myself (36 tests passing) and read the test names in verbose mode instead of relying on its "passing" message.
+4. **Adding a `?member=<id>` filter:** asked it to add an optional filter to `GET /api/medicines`. It only syntax-checked the change, so I tested the endpoint myself, including an invalid id, and noted the missing validation and tests.
+
+**What I learned about using it:** Code0 is most useful when it has the code in front of it and a narrow question. It was accurate on the main logic, but it sometimes described files loosely or claimed success after only a syntax check, so I treated its output as a draft to verify.
+
+## Other AI assistance
+The initial project structure and first draft, the UI redesign, and the dose-gap guard, interaction check and emergency card were written with Claude (Anthropic). The study guide in [EXPLAIN.md](https://github.com/Sahasra-MJ/medicine-cabinet/blob/main/EXPLAIN.md) walks through how each part works.
 
 ## Known limitations
 - The brand-to-ingredient list is a small starter set (about 40 entries) and must be checked against packaging. Unknown brands only match by exact name unless the ingredient is typed in.
